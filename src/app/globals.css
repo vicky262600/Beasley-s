@@ -780,7 +780,11 @@ body {
   }
 
   .hero__scroll {
-    display: none;
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero__scroll-line {
+    height: 36px;
   }
 
   .features {
