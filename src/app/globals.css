@@ -82,7 +82,8 @@ body {
   cursor: none;
 }
 .nav__toggle span {
-  width: 18px; height: 1px; background: var(--gold-light);
+  width: 18px; height: 1px;
+  background: var(--gold-light);
   transition: transform .25s, opacity .25s;
 }
 .nav__links { display: flex; gap: 32px; list-style: none; }
@@ -119,25 +120,12 @@ body {
     linear-gradient(180deg, rgba(14,11,7,.4) 0%, rgba(14,11,7,.75) 50%, rgba(14,11,7,1) 100%);
 }
 .hero__strip {
-  position: absolute; inset: 0;
-  z-index: 1;
+  position: absolute; inset: 0; z-index: -1;
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
-  overflow: hidden;
-}
-.hero__strip::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(14,11,7,.65) 0%,
-    rgba(14,11,7,.28) 35%,
-    rgba(14,11,7,.28) 65%,
-    rgba(14,11,7,.65) 100%
-  );
 }
 .hero__strip-img {
   background-size: cover; background-position: center;
-  opacity: .48; filter: saturate(.7) sepia(.22);
+  opacity: .42; filter: saturate(.6) sepia(.25);
 }
 .hero__content { position: relative; z-index: 2; }
 .hero__eyebrow {
@@ -496,7 +484,168 @@ body {
   to   { transform: translateX(-50%); }
 }
 
-/* ── Responsive ── */
+/* ── Drinks Panel ── */
+.drinks-panel {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.drinks-panel__intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgba(244,237,224,.62);
+  line-height: 1.5;
+}
+
+.drinks-section {
+  background: linear-gradient(180deg, rgba(26,20,16,.9), rgba(14,11,7,.95));
+  border: 1px solid rgba(200,150,42,.16);
+  padding: 18px 18px 12px;
+}
+.drinks-section__title {
+  font-family: 'Playfair Display', serif;
+  font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(200,150,42,.2);
+}
+
+.drinks-section--cocktails {
+  padding: 22px 22px 14px;
+}
+
+/* Cocktails — 3-column with header */
+.drinks-cocktail-header {
+  display: grid; grid-template-columns: 1fr 88px 88px;
+  gap: 0 12px; margin-bottom: 6px; padding: 0 0 6px;
+  border-bottom: 1px solid rgba(200,150,42,.14);
+}
+.drinks-col-label {
+  font-size: .54rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold); text-align: right;
+}
+.drinks-cocktail-list { display: flex; flex-direction: column; gap: 2px; }
+.drinks-cocktail-item {
+  display: grid; grid-template-columns: 1fr 88px 88px;
+  gap: 0 12px; padding: 9px 0;
+  border-bottom: 1px solid rgba(200,150,42,.09);
+  align-items: center;
+}
+.drinks-cocktail-item__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem; color: var(--cream);
+}
+.drinks-cocktail-item__price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.03rem; color: var(--gold-light); font-style: italic; text-align: right;
+}
+
+/* Other drink sections grid */
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Simple items (beers, soft drinks, etc) */
+.drinks-simple-list { display: flex; flex-direction: column; gap: 2px; }
+.drinks-simple-item {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid rgba(200,150,42,.09);
+  gap: 8px;
+}
+.drinks-simple-item--wine {
+  display: grid; grid-template-columns: 1fr 68px 68px;
+  gap: 0 10px;
+}
+.drinks-simple-item__name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.03rem; color: var(--cream);
+  line-height: 1.25;
+}
+.drinks-simple-item__note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .85rem; color: rgba(244,237,224,.45); font-style: italic;
+}
+.drinks-simple-item__price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--gold-light); font-style: italic;
+  white-space: nowrap; text-align: right;
+}
+.drinks-simple-item__bottle {
+  grid-column: 1 / -1;
+  font-size: .66rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(200,150,42,.58);
+  font-style: italic;
+  margin-top: 2px;
+}
+.drinks-wine-header {
+  display: grid; grid-template-columns: 1fr 68px 68px;
+  gap: 0 10px; margin-bottom: 4px; padding-bottom: 4px;
+  border-bottom: 1px solid rgba(200,150,42,.1);
+}
+
+/* menu-list-item price note */
+.menu-list-item__note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .85rem; color: rgba(244,237,224,.45); font-style: italic;
+}
+.menu-list-item__prices {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0;
+}
+.menu-list-item__price-double {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .9rem; color: rgba(244,237,224,.4); font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .drinks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .drinks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drinks-section,
+  .drinks-section--cocktails {
+    padding: 14px 12px 10px;
+  }
+
+  .drinks-cocktail-header,
+  .drinks-cocktail-item {
+    grid-template-columns: 1fr 70px 70px;
+    gap: 0 8px;
+  }
+
+  .drinks-wine-header,
+  .drinks-simple-item--wine {
+    grid-template-columns: 1fr 60px 60px;
+    gap: 0 8px;
+  }
+
+  .drinks-panel__intro {
+    font-size: .96rem;
+  }
+
+  .drinks-simple-item__name,
+  .drinks-cocktail-item__name {
+    font-size: .98rem;
+  }
+
+  .drinks-simple-item__price,
+  .drinks-cocktail-item__price {
+    font-size: .94rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .about,
   .contact,
@@ -524,6 +673,11 @@ body {
   .menu-list {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .footer {
+    padding-left: 34px;
+    padding-right: 34px;
   }
 }
 
@@ -593,15 +747,6 @@ body {
     grid-template-rows: 1fr 1fr 1fr;
   }
 
-  .hero__strip::after {
-    background: linear-gradient(
-      180deg,
-      rgba(14,11,7,.74) 0%,
-      rgba(14,11,7,.45) 35%,
-      rgba(14,11,7,.55) 100%
-    );
-  }
-
   .hero__title {
     font-size: clamp(2.2rem, 12vw, 4rem);
     line-height: .96;
@@ -632,6 +777,10 @@ body {
     text-align: center;
     padding: 12px 18px;
     letter-spacing: .13em;
+  }
+
+  .hero__scroll {
+    display: none;
   }
 
   .features {
@@ -724,22 +873,6 @@ body {
   .menu-card--wide .menu-card__desc {
     max-height: none;
     font-size: .95rem;
-  }
-
-  .menu-list-item {
-    gap: 10px;
-  }
-
-  .menu-list-item__name {
-    font-size: .95rem;
-  }
-
-  .menu-list-item__desc {
-    font-size: .82rem;
-  }
-
-  .menu-list-item__price {
-    font-size: 1rem;
   }
 
   .hours-grid {

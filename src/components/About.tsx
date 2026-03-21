@@ -25,7 +25,7 @@ export default function About() {
       </div>
       <div className={`about__visual reveal ${visible ? 'reveal--visible' : ''}`} ref={ref}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/CheddarBeefSliders.jpg"   alt="Mixed grill platter" className="about__img-main" />
+        <img src="/CheddarBeefSlide.jpg"   alt="Mixed grill platter" className="about__img-main" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/Pestopasta.jpg"   alt="Pesto pasta"         className="about__img-accent" />
         <div className="about__badge">
