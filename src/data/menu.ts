@@ -150,7 +150,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     label: 'Pizzas & Greens',
     cards: [
       {
-        image: '/Dinein.jpeg',
+        image: '/MargheritaPizza.webp',
         alt: 'Margherita Pizza',
         tag: 'Pizzas',
         name: 'Margherita Pizza',
@@ -186,7 +186,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     label: 'Desserts',
     cards: [
       {
-        image: '/Pestopasta.jpg',
+        image: '/ChocolateLavaCake.jpg',
         alt: 'Chocolate Lava Cake',
         tag: 'Desserts',
         name: 'Chocolate Lava Cake',
@@ -194,7 +194,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         desc: 'Molten dark chocolate cake with vanilla Tahitian flavor. Served with one scoop of ice cream on the side.',
       },
       {
-        image: '/Dinein.jpeg',
+        image: '/Tiramisu.webp',
         alt: 'Tiramisu',
         tag: 'Desserts',
         name: 'Tiramisu',
@@ -202,7 +202,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         desc: 'Espresso-soaked ladyfingers with cocoa & mascarpone cheese.',
       },
       {
-        image: '/Burger.jpg',
+        image: '/NewYorkCheesecake.jpg',
         alt: 'New York Cheesecake',
         tag: 'Desserts',
         name: 'New York Cheesecake',
@@ -280,14 +280,10 @@ export const DRINKS_CATEGORY: MenuCategory = {
         { name: 'Zest Vodka',        price: '$8.75',  priceDouble: '$11.99', desc: '' },
         { name: 'Margarita',         price: '$9.99',  priceDouble: '$19.99', desc: '' },
         { name: "Bailey's",          price: '$9.99',  priceDouble: '$12.75', desc: '' },
-        { name: 'Bellini',           price: '$8.75',  priceDouble: '$12.75', desc: '' },
         { name: 'Cosmopolitan',      price: '$12.99', priceDouble: '$19.99', desc: '' },
         { name: 'Holy Water',        price: '$8.75',  priceDouble: '$11.75', desc: '' },
         { name: 'Lemon Drop',        price: '$9.99',  priceDouble: '$19.99', desc: '' },
         { name: 'Mai-Tai',           price: '$9.99',  priceDouble: '$19.99', desc: '' },
-        { name: 'Mojito',            price: '$8.99',  priceDouble: '$12.99', desc: '' },
-        { name: 'Old Fashion',       price: '$9.99',  priceDouble: '$19.99', desc: '' },
-        { name: 'Shirley Temple',    price: '$7.99',  priceDouble: '$11.99', desc: '' },
       ],
     },
     {
